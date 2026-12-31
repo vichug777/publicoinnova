@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Protejo mi huella digital! — Competencias Digitales 4.º EGB</title>
+<!--
+  ¡Protejo mi huella digital!  ·  Competencias Digitales – 4.º EGB
+  Innova Schools Ecuador — Sede Quitumbe · Docente: Víctor Hugo Hidalgo
+  Archivo único: HTML5 + CSS3 + JavaScript puro. Sin internet, sin librerías, sin servidores.
+  No pide ni envía datos personales. Lo que se escribe queda solo en la pantalla.
+
+  ÍNDICE
+   1. CSS
+   2. HTML: Bienvenida · Menú · 1 Warm Up · 2 Mini Lesson · 3 Group Learning · 4 Solo Learning · 5 Wrap Up
+   3. JS: ayudas · progreso · navegación · secciones 1 a 5 · reinicio
+-->
+<style>
+
+/* ================= 1. CSS ================= */
+:root{
+  --azul:#003DA5; --azul-osc:#002A75; --azul-cl:#DDE9FB;
+  --naranja:#F47920; --naranja-osc:#A94505; --naranja-cl:#FFF1E4;
+  --verde:#5AB031; --verde-osc:#2B7410; --verde-cl:#E6F6DC;
+  --rojo:#B3261E; --rojo-cl:#FDE8E6;
+  --tinta:#1A1A2E; --fondo:#F5F7FB; --radio:18px;
+  --sombra:0 6px 18px rgba(0,61,165,.14);
+  --fuente:Nunito,"Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fuente);color:var(--tinta);background:var(--fondo);line-height:1.45}
+h1,h2,h3,h4{color:var(--azul);line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 .6rem}
+button{font-family:inherit}
+:focus-visible{outline:4px solid var(--naranja);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiny{font-size:.85rem;color:#3b4560}
+
+/* ---- Barra superior y progreso ---- */
+.barra{background:var(--azul);color:#fff;border-bottom:6px solid var(--naranja);padding:8px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;position:sticky;top:0;z-index:30}
+.marca{font-weight:900;font-size:1.1rem;display:flex;align-items:center;gap:8px;margin-right:auto}
+.marca svg{width:28px;height:32px;color:var(--naranja)}
+.barra nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav-btn{font-weight:800;font-size:.92rem;min-height:48px;padding:.2rem .8rem;border-radius:12px;border:3px solid #fff;background:transparent;color:#fff;cursor:pointer;position:relative}
+.nav-btn:hover{background:rgba(255,255,255,.18)}
+.nav-btn[aria-current="page"]{background:#fff;color:var(--azul)}
+.nav-btn.hecho::after{content:" ✔";color:#b6f09a}
+.nav-btn.hecho[aria-current="page"]::after{color:var(--verde-osc)}
+.prog{background:#fff;border-bottom:3px solid var(--azul-cl);padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:900;color:var(--azul)}
+.bar{flex:1;min-width:150px;height:22px;border:3px solid var(--azul);border-radius:99px;background:var(--azul-cl);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),#7bd152);transition:width .4s}
+
+main{max-width:1100px;margin:0 auto;padding:16px 16px 30px}
+.vista{animation:entra .3s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.panel{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:16px 18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+
+/* ---- Botones ---- */
+.btn{font-size:1.05rem;font-weight:800;min-height:56px;padding:.45rem 1.3rem;border-radius:14px;border:3px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;touch-action:manipulation;transition:transform .1s,background .2s}
+.btn:hover{background:var(--azul-cl)}
+.btn:active{transform:scale(.96)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.nar{background:var(--naranja);border-color:var(--naranja-osc);color:var(--tinta);box-shadow:0 4px 0 var(--naranja-osc)}
+.btn.nar:hover{background:#ff8a35}
+.btn.ver{background:var(--verde);border-color:var(--verde-osc);color:#10300A;box-shadow:0 4px 0 var(--verde-osc)}
+.btn.ver:hover{background:#6cc23e}
+.btn.chico{min-height:46px;font-size:.95rem;padding:.25rem .9rem}
+.btn.grande{font-size:1.5rem;min-height:72px;padding:.6rem 2rem}
+.btn[aria-pressed="true"]{background:var(--azul);color:#fff}
+.pie{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ---- Inicio ---- */
+.hero{text-align:center;background:linear-gradient(135deg,#fff 0%,var(--azul-cl) 100%);border-radius:24px;padding:18px 14px 22px;box-shadow:var(--sombra);border:4px solid var(--azul)}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);margin-bottom:.1em}
+.hero .sub{font-size:1.35rem;font-weight:800;color:var(--azul-osc)}
+.hero svg.ilus{width:min(520px,95%);height:auto;margin:6px auto;display:block}
+.bienvenida{font-size:1.3rem;font-weight:800;background:var(--naranja-cl);border:3px dashed var(--naranja);border-radius:14px;padding:10px 14px;margin:10px auto 16px;max-width:700px}
+.pregunta{background:var(--azul);color:#fff;border-radius:22px;border-left:14px solid var(--naranja);padding:14px 20px;margin-top:16px;text-align:left}
+.pregunta h2{color:#ffd9bd;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
+.pregunta p{font-size:1.35rem;font-weight:900;margin:0}
+
+/* ---- Menú ---- */
+.act-card{border-top:10px solid var(--azul);display:flex;flex-direction:column;gap:4px}
+.act-card:nth-child(2){border-top-color:var(--naranja)}
+.act-card:nth-child(3){border-top-color:var(--verde)}
+.act-card .ic{font-size:2.6rem;line-height:1}
+.act-card .est{font-weight:900;font-size:.9rem;color:var(--naranja-osc)}
+.act-card.hecho .est{color:var(--verde-osc)}
+.act-card .btn{margin-top:auto}
+.meta h2{font-size:1.2rem}
+ul.lista{margin:.2rem 0 0;padding-left:1.2rem}
+ul.lista li{margin-bottom:.25rem}
+
+/* ---- Encabezados de actividad ---- */
+.cab{margin-bottom:10px}
+.cab h2{font-size:1.7rem;margin:0}
+.etiqueta{display:inline-block;background:var(--azul);color:#fff;border-radius:99px;padding:.1rem .9rem;font-weight:900;font-size:.9rem;margin-bottom:4px}
+.instr{background:#FFF8E6;border:3px dashed var(--naranja);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.instr strong{color:var(--naranja-osc)}
+.pasos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pasos .btn{flex:1 1 170px}
+.pasos .btn[aria-selected="true"]{background:var(--azul);color:#fff}
+.pasos .btn.hecho::after{content:" ✔";color:var(--verde-osc);font-weight:900}
+.pasos .btn.hecho[aria-selected="true"]::after{color:#b6f09a}
+.momento{display:none}
+.momento.activo{display:block;animation:entra .3s ease}
+
+/* ---- Momento A ---- */
+.def{font-size:1.3rem;font-weight:700;background:var(--azul-cl);border-left:12px solid var(--azul);border-radius:14px;padding:12px 16px}
+.flujo{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin:14px 0}
+.flujo .it{background:#fff;border:4px solid var(--azul);border-radius:18px;padding:10px;width:200px;text-align:center;box-shadow:var(--sombra)}
+.flujo .it .e{font-size:3.2rem;line-height:1.1;display:block;min-height:3.6rem}
+.flujo .it svg{width:52px;height:60px;color:var(--naranja)}
+.flujo .fl{align-self:center;font-size:2rem;color:var(--naranja);font-weight:900}
+.cuadro-txt{width:100%;font:inherit;font-size:1.1rem;padding:.6rem .8rem;border:3px solid var(--azul);border-radius:12px;min-height:90px;resize:vertical}
+
+/* ---- Momento B: experimento ---- */
+.exp-wrap{position:relative;border:4px solid var(--azul);border-radius:14px;overflow:hidden;background:#FFFDF6;line-height:0}
+.exp-wrap canvas{width:100%;height:auto;display:block}
+.barrido{position:absolute;font-size:3.4rem;pointer-events:none;transform:translate(-50%,-50%);line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.borr{display:inline-block;width:1.7em;height:.9em;background:linear-gradient(90deg,#F7A8B8 70%,#2B5BC7 70%);border-radius:.2em;border:2px solid #333;vertical-align:middle}
+.herr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.herr .btn{flex-direction:column;min-height:92px;font-size:1.05rem}
+.herr .btn .ico{font-size:2rem;line-height:1}
+.herr .btn.usada::after{content:"✔ Probado";font-size:.8rem;color:var(--verde-osc)}
+.herr .btn.usada[aria-pressed="true"]::after{color:#b6f09a}
+.nota-exp{font-weight:800;background:var(--azul-cl);border-radius:12px;padding:8px 12px;min-height:2.6rem;margin-top:8px}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+
+/* ---- Momento C ---- */
+.preg{font-size:1.15rem;font-weight:900;min-height:110px;border:4px solid var(--azul);border-radius:18px;background:#fff;color:var(--azul);cursor:pointer;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.preg .e{font-size:2.6rem;line-height:1}
+.preg:hover{background:var(--azul-cl)}
+.preg[aria-pressed="true"]{background:var(--azul);color:#fff}
+.preg.visto::after{content:"✔ Visto";font-size:.8rem;color:var(--verde-osc)}
+.preg.visto[aria-pressed="true"]::after{color:#b6f09a}
+.explica{background:var(--verde-cl);border:4px solid var(--verde);border-radius:18px;padding:14px 18px;font-size:1.2rem;font-weight:700;min-height:4.5rem}
+
+/* ---- Preguntas (D y evaluación) ---- */
+.qcard{background:#fff;border:4px solid var(--azul);border-radius:20px;padding:16px 18px;box-shadow:var(--sombra)}
+.qcard .num{font-weight:900;color:var(--naranja-osc);font-size:.95rem}
+.qcard h3{font-size:1.4rem;margin:.2rem 0 .8rem}
+.tipo{display:inline-block;background:var(--azul-cl);color:var(--azul);border-radius:99px;padding:0 .8rem;font-size:.85rem;font-weight:900;margin-left:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font-size:1.1rem;font-weight:800;min-height:60px;padding:.4rem .9rem;border:3px solid var(--azul);border-radius:14px;background:#fff;color:var(--tinta);cursor:pointer}
+.opt:hover:not([disabled]){background:var(--azul-cl)}
+.opt .ltr{flex:0 0 36px;height:36px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt .otx{flex:1}
+.opt .mk{font-weight:900;font-size:1.3rem}
+.opt[aria-checked="true"]{background:var(--azul-cl);border-color:var(--naranja);box-shadow:0 0 0 3px var(--naranja)}
+.opt.ok{background:var(--verde-cl);border-color:var(--verde-osc);box-shadow:none}
+.opt.ok .mk{color:var(--verde-osc)}
+.opt.no{background:var(--rojo-cl);border-color:var(--rojo);box-shadow:none}
+.opt.no .mk{color:var(--rojo)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:800;font-size:1.05rem}
+.fb.ok{background:var(--verde-cl);border:3px solid var(--verde-osc);color:#1d5009}
+.fb.no{background:var(--rojo-cl);border:3px solid var(--rojo);color:#6e1410}
+.fb.info{background:var(--naranja-cl);border:3px solid var(--naranja);color:#6b2d00}
+.puntos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.puntos button{width:44px;height:44px;border-radius:50%;border:3px solid var(--azul);background:#fff;color:var(--azul);font-weight:900;cursor:pointer}
+.puntos button.resp{background:var(--azul-cl)}
+.puntos button.actual{background:var(--azul);color:#fff}
+.resultado{text-align:center}
+.resultado .nota{font-size:3.4rem;font-weight:900;color:var(--azul);line-height:1.1}
+.resultado .msg{font-size:1.3rem;font-weight:800;background:var(--verde-cl);border:4px solid var(--verde);border-radius:16px;padding:12px;margin:10px 0}
+.revision{text-align:left;list-style:none;padding:0;margin:10px 0}
+.revision li{padding:6px 10px;border-radius:10px;margin-bottom:6px;font-weight:700;font-size:1rem}
+.revision li.ok{background:var(--verde-cl)} .revision li.no{background:var(--rojo-cl)}
+
+/* ---- Actividad 2: detective ---- */
+.bandeja{background:var(--azul-cl);border:4px dashed var(--azul);border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;min-height:120px;margin-bottom:14px;align-items:flex-start}
+.dcard{display:flex;gap:10px;align-items:center;text-align:left;width:min(330px,100%);background:#fff;border:4px solid var(--azul);border-radius:16px;padding:10px 12px;font-size:1.05rem;font-weight:800;color:var(--tinta);cursor:grab;touch-action:none;user-select:none;box-shadow:var(--sombra)}
+.dcard .ic{font-size:2.3rem;line-height:1}
+.dcard small{display:block;font-weight:700;color:#3b4560}
+.dcard.sel{outline:5px solid var(--naranja);outline-offset:2px;transform:scale(1.03)}
+.dcard.fija{pointer-events:none;cursor:default;border-color:var(--verde-osc);background:var(--verde-cl)}
+.dcard.fija::after{content:"✔";font-weight:900;color:var(--verde-osc);font-size:1.5rem;margin-left:auto}
+.fantasma{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.col{border:5px solid;border-radius:18px;background:#fff;padding:10px;min-height:190px;cursor:pointer}
+.col h3{font-size:1.1rem;text-align:center;margin-bottom:8px}
+.col.c1{border-color:var(--verde-osc)} .col.c1 h3{color:var(--verde-osc)}
+.col.c2{border-color:var(--naranja-osc)} .col.c2 h3{color:var(--naranja-osc)}
+.col.c3{border-color:var(--rojo)} .col.c3 h3{color:var(--rojo)}
+.col.sobre{background:var(--naranja-cl);border-style:dashed}
+.col .espacio{display:grid;gap:8px}
+
+/* ---- Campaña ---- */
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.campo label{display:block;font-weight:900;color:var(--azul);margin-bottom:2px}
+.campo input{width:100%;font:inherit;font-size:1.15rem;padding:.55rem .8rem;border:3px solid var(--azul);border-radius:12px;min-height:52px}
+.frases{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.frase{font-size:1rem;font-weight:800;min-height:48px;padding:.2rem .9rem;border-radius:99px;border:3px solid var(--verde-osc);background:var(--verde-cl);color:#1d5009;cursor:pointer}
+.frase:hover{background:#d3efc2}
+.portada{border:6px solid var(--azul);border-radius:22px;background:#fff;padding:14px;text-align:center}
+.portada h3.pt{font-size:clamp(1.5rem,4vw,2.3rem);color:var(--azul);margin:0 0 8px;min-height:1.3em;word-break:break-word}
+.portada .lema{font-size:1.4rem;font-weight:800;color:var(--naranja-osc);margin:8px 0 0;min-height:1.4em;word-break:break-word}
+.portada canvas{width:100%;height:auto;display:block;border:3px dashed var(--azul-cl);border-radius:12px;touch-action:none;cursor:crosshair;background:#fff}
+.dib-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.colores{display:flex;flex-wrap:wrap;gap:6px}
+.color{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #8A97AD;background:var(--c);color:#fff;font-weight:900;font-size:1.3rem;padding:0;cursor:pointer;line-height:1}
+.color[aria-pressed="true"]{box-shadow:0 0 0 4px var(--tinta)}
+.color[aria-pressed="true"]::after{content:"✓";text-shadow:0 0 3px #000}
+.color.claro[aria-pressed="true"]::after{color:#000;text-shadow:none}
+
+/* ---- Final ---- */
+.final{text-align:center;background:var(--verde-cl);border:6px solid var(--verde);border-radius:26px;padding:22px 16px}
+.final h1{color:var(--verde-osc);font-size:clamp(1.8rem,5vw,2.8rem)}
+.final .msg{font-size:1.3rem;font-weight:800;max-width:700px;margin:0 auto 14px}
+.recom{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.recom div{background:#fff;border:4px solid var(--verde-osc);border-radius:18px;padding:14px;font-weight:900;font-size:1.15rem}
+.recom .e{font-size:2.6rem;display:block}
+
+/* ---- Cuadro de diálogo ---- */
+dialog{border:5px solid var(--azul);border-radius:20px;padding:1.3rem;max-width:min(520px,92vw);font-size:1.1rem;color:var(--tinta)}
+dialog::backdrop{background:rgba(0,30,80,.5)}
+dialog .botones{display:flex;gap:10px;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 24px;font-size:.85rem;color:#3b4560;text-align:center}
+
+@media (max-width:640px){html{font-size:17px}.barra nav{width:100%}.nav-btn{flex:1 1 45%}}
+
+/* ---- Impresión (solo la portada de la campaña) ---- */
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff}
+  body.imp-camp .barra,body.imp-camp .prog,body.imp-camp footer,body.imp-camp dialog,
+  body.imp-camp main > .vista:not(#v-camp),body.imp-camp #v-camp > *:not(#portada){display:none!important}
+  body.imp-camp main{padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* ===== Estilos propios de la versión de 5 momentos ===== */
+.tiempo{display:inline-block;background:var(--naranja);color:var(--tinta);border-radius:99px;padding:0 .8rem;font-weight:900;font-size:.85rem;margin-left:6px}
+.act-card.c4{border-top-color:var(--azul-osc)} .act-card.c5{border-top-color:var(--naranja)}
+.act-card:nth-child(2){border-top-color:var(--naranja)} .act-card:nth-child(3){border-top-color:var(--verde)}
+.bloque{margin:0 0 16px}
+.bloque > h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.num-b{background:var(--azul);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+.respira{text-align:center;background:var(--azul-cl);border-radius:20px;padding:16px}
+.respira .gran{font-size:5.5rem;line-height:1.1;display:inline-block;transition:transform 3.5s ease-in-out}
+.respira .gran.inhala{transform:scale(1.25)}
+.respira .txt{font-weight:900;font-size:1.3rem;color:var(--azul);min-height:2rem}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.imgs .im{background:#fff;border:4px solid var(--azul);border-radius:18px;text-align:center;padding:10px;font-weight:800}
+.imgs .im .e{font-size:3rem;display:block;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.ichip{min-height:60px;border:3px solid var(--azul);border-radius:99px;background:#fff;font-weight:800;font-size:1.1rem;padding:.3rem 1.1rem;cursor:pointer;color:var(--azul);font-family:inherit}
+.ichip:hover{background:var(--azul-cl)}
+.ichip[aria-pressed="true"]{background:var(--verde-cl);border-color:var(--verde-osc);color:#1d5009}
+.ichip[aria-pressed="true"]::after{content:" ✔"}
+.metabox{background:var(--verde-cl);border:4px solid var(--verde);border-radius:18px;padding:12px 16px}
+.metabox ol{margin:.2rem 0 0;padding-left:1.3rem}
+.paso{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--azul);border-radius:16px;padding:8px 14px;margin-bottom:10px;min-height:68px;cursor:pointer;font-weight:800}
+.paso input{width:32px;height:32px;accent-color:var(--verde);flex:none}
+.paso .ic{font-size:2.2rem;line-height:1;flex:none}
+.paso.hecho{background:var(--verde-cl);border-color:var(--verde-osc)}
+.paso .n{background:var(--azul);color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
+.rol{background:#fff;border-radius:18px;box-shadow:var(--sombra);padding:14px;border-top:10px solid var(--azul)}
+.rol:nth-child(2){border-top-color:var(--naranja)} .rol:nth-child(3){border-top-color:var(--verde)}
+.rol .ic{font-size:2.6rem;line-height:1}
+.rol h4{margin:.2rem 0}
+.mensaje-cierre{background:var(--verde-cl);border:5px solid var(--verde);border-radius:20px;padding:14px 18px;text-align:center;font-size:1.35rem;font-weight:900;color:#1d5009;margin-top:14px}
+.siguiente-clase{background:var(--naranja-cl);border:4px dashed var(--naranja);border-radius:18px;padding:12px 16px;font-weight:800;font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="huella" viewBox="0 0 100 110">
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+      <path d="M42 104 V55 A8 8 0 0 1 58 55 V104"/>
+      <path d="M33 104 V55 A17 17 0 0 1 67 55 V104" stroke-dasharray="70 8 40 8"/>
+      <path d="M24 104 V55 A26 26 0 0 1 76 55 V104" stroke-dasharray="60 6 50 6"/>
+      <path d="M15 104 V55 A35 35 0 0 1 85 55 V104" stroke-dasharray="50 8 60 8"/>
+      <path d="M6 104 V55 A44 44 0 0 1 94 55 V104" stroke-dasharray="80 8 40 8"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="barra">
+  <div class="marca"><svg aria-hidden="true"><use href="#huella"/></svg> ¡Protejo mi huella digital!</div>
+  <nav aria-label="Menú de navegación">
+    <button type="button" class="nav-btn" data-ir="inicio">🏠 Inicio</button>
+    <button type="button" class="nav-btn" data-ir="menu">📋 Menú principal</button>
+    <button type="button" class="nav-btn" data-ir="s1" data-k="s1">1. Warm Up</button>
+    <button type="button" class="nav-btn" data-ir="s2" data-k="s2">2. Mini Lesson</button>
+    <button type="button" class="nav-btn" data-ir="s3" data-k="s3">3. Group Learning</button>
+    <button type="button" class="nav-btn" data-ir="s4" data-k="s4">4. Solo Learning</button>
+    <button type="button" class="nav-btn" data-ir="s5" data-k="s5">5. Wrap Up</button>
+  </nav>
+</header>
+<div class="prog">
+  <span id="progTxt">Mi progreso: 0 de 5 secciones</span>
+  <div class="bar" id="progBar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="progFill"></i></div>
+</div>
+
+<main id="main">
+
+<!-- ============ BIENVENIDA ============ -->
+<section class="vista" id="v-inicio" aria-labelledby="h-inicio">
+  <div class="hero">
+    <h1 id="h-inicio" tabindex="-1">¡Protejo mi huella digital!</h1>
+    <p class="sub">Aprendo a cuidar mi información en internet.</p>
+    <svg class="ilus" viewBox="0 0 520 240" role="img" aria-label="Dibujo de una computadora con una huella digital, un candado y un escudo de seguridad">
+      <rect x="150" y="26" width="220" height="140" rx="14" fill="#fff" stroke="#003DA5" stroke-width="8"/>
+      <rect x="162" y="38" width="196" height="116" rx="6" fill="#DDE9FB"/>
+      <use href="#huella" x="212" y="46" width="96" height="106" style="color:#F47920"/>
+      <rect x="235" y="166" width="50" height="26" fill="#003DA5"/>
+      <rect x="190" y="190" width="140" height="14" rx="7" fill="#003DA5"/>
+      <g transform="translate(398,84)">
+        <path d="M20 50 V32 a28 28 0 0 1 56 0 V50" fill="none" stroke="#003DA5" stroke-width="10"/>
+        <rect x="5" y="48" width="86" height="70" rx="12" fill="#F47920" stroke="#A94505" stroke-width="5"/>
+        <circle cx="48" cy="78" r="9" fill="#fff"/><rect x="44" y="82" width="8" height="18" rx="4" fill="#fff"/>
+      </g>
+      <g transform="translate(20,50)">
+        <path d="M60 0 L120 20 V80 C120 120 90 145 60 158 C30 145 0 120 0 80 V20 Z" fill="#5AB031" stroke="#2B7410" stroke-width="6"/>
+        <path d="M35 80 l18 18 l34 -38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <p class="bienvenida">¡Hola, explorador digital! Prepárate para aprender y descubrir cómo proteger tu información.</p>
+    <button type="button" class="btn nar grande" data-ir="menu" id="btnComenzar">COMENZAR</button>
+  </div>
+</section>
+
+<!-- ============ MENÚ PRINCIPAL ============ -->
+<section class="vista" id="v-menu" aria-labelledby="h-menu" hidden>
+  <div class="cab"><h2 id="h-menu" tabindex="-1">📋 Menú principal</h2><p>Elige una sección. Puedes volver aquí cuando quieras.</p></div>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    <article class="panel act-card" data-card="s1"><div class="ic" aria-hidden="true">🌸</div><h3>1. Warm Up - Activación</h3><p><span class="tiempo">10 min</span></p><p>Respiramos, miramos y compartimos ideas.</p><span class="est">Pendiente</span><button type="button" class="btn nar" data-ir="s1">Ingresar ▶</button></article>
+    <article class="panel act-card" data-card="s2"><div class="ic" aria-hidden="true">👣</div><h3>2. Mini Lesson - Construcción</h3><p><span class="tiempo">12 min</span></p><p>Descubrimos qué es la huella digital con un experimento.</p><span class="est">Pendiente</span><button type="button" class="btn nar" data-ir="s2">Ingresar ▶</button></article>
+    <article class="panel act-card" data-card="s3"><div class="ic" aria-hidden="true">🎨🤝</div><h3>3. Group Learning – Práctica</h3><p><span class="tiempo">30 min</span></p><p>En equipo, pintamos huellas y tratamos de borrarlas.</p><span class="est">Pendiente</span><button type="button" class="btn nar" data-ir="s3">Ingresar ▶</button></article>
+    <article class="panel act-card" data-card="s4"><div class="ic" aria-hidden="true">🕵️</div><h3>4. Solo Learning – Práctica</h3><p><span class="tiempo">10 min</span></p><p>Clasifico situaciones y creo mi portada.</p><span class="est">Pendiente</span><button type="button" class="btn nar" data-ir="s4">Ingresar ▶</button></article>
+    <article class="panel act-card" data-card="s5"><div class="ic" aria-hidden="true">🌟</div><h3>5. Wrap Up – Reflexión</h3><p><span class="tiempo">14 min</span></p><p>Recordamos lo aprendido y pensamos antes de compartir.</p><span class="est">Pendiente</span><button type="button" class="btn nar" data-ir="s5">Ingresar ▶</button></article>
+  </div>
+  <div class="mensaje-cierre" id="menuFin" hidden>🎉 ¡Completaste las 5 secciones! ¡Felicitaciones, explorador digital!</div>
+  <div class="pie"><span></span><button type="button" class="btn chico" id="btnReiniciarTodo">🔁 Volver a comenzar todo</button></div>
+</section>
+
+<!-- ============ 1. WARM UP ============ -->
+<section class="vista" id="v-s1" aria-labelledby="h-s1" hidden>
+  <div class="cab"><span class="etiqueta">Sección 1 · 10 minutos</span><h2 id="h-s1" tabindex="-1">🌸 Warm Up - Activación</h2></div>
+
+  <div class="bloque">
+    <h3><span class="num-b">1</span> Saludo de bienvenida</h3>
+    <p class="def">👋 ¡Buenos días, exploradores digitales! Hoy vamos a descubrir qué rastro dejamos cuando usamos internet y cómo cuidarlo.</p>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">2</span> Respiramos juntos</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Huele la flor 🌸 (respira por la nariz) y apaga la vela 🕯️ (sopla suave). Son 3 veces.</div>
+    <div class="respira">
+      <span class="gran" id="respEmoji" aria-hidden="true">🌸</span>
+      <p class="txt" id="respTxt" role="status" aria-live="polite">Toca el botón para empezar.</p>
+      <button type="button" class="btn nar" id="btnRespira">🌬️ Respiremos juntos</button>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">3</span> Nuestra pregunta central</h3>
+    <div class="pregunta" role="note"><h2>Pregunta central</h2><p>¿Cómo puedo proteger mi información y mi identidad en internet?</p></div>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">4</span> Miramos imágenes</h3>
+    <div class="imgs">
+      <div class="im"><span class="e" aria-hidden="true">📷</span>Fotografías</div>
+      <div class="im"><span class="e" aria-hidden="true">💻</span>Computadoras</div>
+      <div class="im"><span class="e" aria-hidden="true">👤</span>Perfiles digitales</div>
+      <div class="im"><span class="e" aria-hidden="true">🔒</span>Candados</div>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">5</span> ¿Qué información compartimos cuando usamos internet?</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Toca todas las respuestas que creas. También puedes escribir tu idea.</div>
+    <div class="chips" id="infoChips" role="group" aria-label="Información que compartimos"></div>
+    <div id="infoFb" role="status" aria-live="polite"></div>
+    <label for="miIdea" style="display:block;margin-top:10px;font-weight:900;color:var(--azul)">💡 Mi idea (opcional):</label>
+    <textarea id="miIdea" class="cuadro-txt" maxlength="250" placeholder="Escribe tu idea aquí…"></textarea>
+    <p class="tiny">No escribas tu dirección, teléfono ni contraseñas.</p>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">6</span> Mi meta de hoy</h3>
+    <div class="metabox">
+      <p><strong>🎯 Meta de aprendizaje:</strong> Comprender qué es la huella digital y por qué la información que compartimos en internet puede permanecer, utilizando ejemplos prácticos para aprender a proteger nuestra identidad.</p>
+      <p style="margin:0"><strong>✅ Criterios de éxito:</strong></p>
+      <ol>
+        <li>Explico con mis propias palabras qué es la huella digital y por qué la información permanece en internet.</li>
+        <li>Demuestro, mediante una actividad con pintura, que las huellas y la información no siempre desaparecen por completo.</li>
+      </ol>
+    </div>
+    <p class="tiny" style="margin-top:8px">Preguntas para pensar: ¿Qué rastro dejo cuando uso internet y qué pasa con él? · ¿Cómo puedo proteger la información que comparto? · ¿Por qué debo pensar antes de publicar fotografías o información personal?</p>
+  </div>
+
+  <div class="mensaje-cierre" id="fin1" hidden>🌟 ¡Muy bien! Terminaste el Warm Up. ¡Estás listo para aprender!</div>
+  <div class="pie"><button type="button" class="btn" data-ir="menu">📋 Menú principal</button><button type="button" class="btn nar" data-ir="s2">Continuar: Mini Lesson ▶</button></div>
+</section>
+
+<!-- ============ 2. MINI LESSON ============ -->
+<section class="vista" id="v-s2" aria-labelledby="h-s2" hidden>
+  <div class="cab"><span class="etiqueta">Sección 2 · 12 minutos</span><h2 id="h-s2" tabindex="-1">👣 Mini Lesson - Construcción</h2></div>
+
+  <div class="bloque">
+    <h3><span class="num-b">A</span> ¿Qué es la huella digital?</h3>
+    <p class="def">La huella digital es el <strong>rastro que dejamos</strong> cuando utilizamos internet, por ejemplo, cuando compartimos una fotografía, escribimos un comentario o utilizamos una aplicación.</p>
+    <div class="flujo">
+      <div class="it"><span class="e" aria-hidden="true">🧒💻</span>Un niño usa la computadora.</div>
+      <div class="fl" aria-hidden="true">→</div>
+      <div class="it"><span class="e" aria-hidden="true">🖼️</span>Comparte una fotografía.</div>
+      <div class="fl" aria-hidden="true">→</div>
+      <div class="it"><span class="e" aria-hidden="true">💬</span>Escribe un comentario.</div>
+      <div class="fl" aria-hidden="true">→</div>
+      <div class="it"><span class="e"><svg aria-hidden="true"><use href="#huella"/></svg></span>¡Deja una huella digital!</div>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">B</span> Experimento de la huella de pintura</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Esta hoja tiene una huella de pintura. Aunque intentemos borrarla, pueden quedar marcas. Toca cada herramienta y mira con atención.</div>
+    <div class="exp-wrap" id="expWrap">
+      <canvas id="expCv" width="600" height="400" role="img" aria-label="Hoja de papel con una huella de pintura azul"></canvas>
+      <span class="barrido" id="barrido" hidden aria-hidden="true"></span>
+    </div>
+    <div class="herr" role="group" aria-label="Herramientas para borrar">
+      <button type="button" class="btn" data-herr="borrador" aria-pressed="false"><span class="ico"><span class="borr" aria-hidden="true"></span></span>Borrador</button>
+      <button type="button" class="btn" data-herr="seco" aria-pressed="false"><span class="ico" aria-hidden="true">🧻</span>Paño seco</button>
+      <button type="button" class="btn" data-herr="humedo" aria-pressed="false"><span class="ico" aria-hidden="true">💧</span>Paño húmedo</button>
+    </div>
+    <p class="nota-exp" id="notaExp" role="status" aria-live="polite">Herramientas probadas: 0 de 3.</p>
+    <div id="expPregunta" hidden>
+      <h3 style="margin-top:14px">¿La huella desapareció completamente?</h3>
+      <div class="opciones">
+        <button type="button" class="btn" data-exp="si">Sí, desapareció.</button>
+        <button type="button" class="btn" data-exp="no">No, quedaron algunas marcas.</button>
+      </div>
+      <div id="expFb" role="status" aria-live="polite"></div>
+    </div>
+    <button type="button" class="btn chico" id="expReset">🔄 Repetir el experimento</button>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">C</span> Reflexión antes de compartir</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Toca cada pregunta para leer su respuesta.</div>
+    <div class="grid3" role="group" aria-label="Preguntas antes de compartir">
+      <button type="button" class="preg" data-p="0" aria-pressed="false"><span class="e" aria-hidden="true">👀</span>¿Quién puede verlo?</button>
+      <button type="button" class="preg" data-p="1" aria-pressed="false"><span class="e" aria-hidden="true">⏳</span>¿Podría permanecer en internet?</button>
+      <button type="button" class="preg" data-p="2" aria-pressed="false"><span class="e" aria-hidden="true">✅</span>¿Tengo permiso para compartirlo?</button>
+    </div>
+    <div class="explica" id="pregExp" role="status" aria-live="polite" style="margin-top:12px">👆 Toca una pregunta.</div>
+  </div>
+
+  <div class="mensaje-cierre" id="fin2" hidden>💡 ¡Piensa antes de publicar! Tu información puede dejar una huella digital.</div>
+  <div class="pie"><button type="button" class="btn" data-ir="menu">📋 Menú principal</button><button type="button" class="btn nar" data-ir="s3">Continuar: Group Learning ▶</button></div>
+</section>
+
+<!-- ============ 3. GROUP LEARNING ============ -->
+<section class="vista" id="v-s3" aria-labelledby="h-s3" hidden>
+  <div class="cab"><span class="etiqueta">Sección 3 · 30 minutos</span><h2 id="h-s3" tabindex="-1">🎨 Group Learning – Práctica</h2></div>
+  <div class="instr"><strong>📋 Instrucciones:</strong> Trabajen en equipos de 3 o 4. El experimento con pintura se hace en el aula, sobre una hoja. Esta pantalla los guía: marquen cada paso cuando lo terminen.</div>
+
+  <div class="bloque">
+    <h3>👥 Roles del equipo</h3>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      <article class="rol"><div class="ic" aria-hidden="true">🗣️</div><h4>Facilitador de Voces</h4><p>Permite que todos los integrantes expresen sus ideas y opiniones.</p></article>
+      <article class="rol"><div class="ic" aria-hidden="true">✍️</div><h4>Constructor de Acuerdos</h4><p>Escribe la conclusión acordada por el equipo.</p></article>
+      <article class="rol"><div class="ic" aria-hidden="true">🔍</div><h4>Explorador de Perspectivas</h4><p>Pregunta qué pasaría si la huella fuera una fotografía publicada en internet.</p></article>
+      <article class="rol"><div class="ic" aria-hidden="true">🧭</div><h4>Guía de la Ruta</h4><p>Recuerda los pasos de la actividad y orienta al equipo para avanzar.</p></article>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h3>🪜 Pasos de la actividad</h3>
+    <div id="pasos"></div>
+    <p class="nota-exp" id="pasosEst" role="status" aria-live="polite">Pasos completados: 0 de 6.</p>
+  </div>
+
+  <div class="bloque">
+    <h3>💬 Pregunta para responder en grupo</h3>
+    <p class="def">¿Qué aprendimos al intentar borrar nuestras huellas de pintura?</p>
+    <label for="conclGrupal" class="sr">Conclusión grupal (opcional)</label>
+    <textarea id="conclGrupal" class="cuadro-txt" maxlength="400" placeholder="El Constructor de Acuerdos puede escribir aquí la conclusión del equipo… (opcional)"></textarea>
+  </div>
+
+  <div class="mensaje-cierre" id="fin3" hidden>🤝 ¡Excelente trabajo en equipo! Las huellas, como la información en internet, no siempre desaparecen por completo.</div>
+  <div class="pie"><button type="button" class="btn" data-ir="menu">📋 Menú principal</button><button type="button" class="btn nar" data-ir="s4">Continuar: Solo Learning ▶</button></div>
+</section>
+
+<!-- ============ 4. SOLO LEARNING ============ -->
+<section class="vista" id="v-s4" aria-labelledby="h-s4" hidden>
+  <div class="cab"><span class="etiqueta">Sección 4 · 10 minutos</span><h2 id="h-s4" tabindex="-1">🕵️ Solo Learning – Práctica</h2></div>
+
+  <div class="bloque">
+    <h3>Parte 1 · Clasifico situaciones</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Arrastra cada tarjeta a una columna. <strong>En pantalla táctil:</strong> toca una tarjeta y luego la columna.</div>
+    <p class="tiny" id="detCont" aria-live="polite">Clasificadas: 0 de 3.</p>
+    <div class="bandeja" id="bandeja" aria-label="Tarjetas por clasificar"></div>
+    <div class="cols" id="cols">
+      <div class="col c1" data-col="1" tabindex="0" role="button" aria-label="Columna: Lo comparto con mi curso"><h3>✅ Lo comparto con mi curso</h3><div class="espacio"></div></div>
+      <div class="col c2" data-col="2" tabindex="0" role="button" aria-label="Columna: Lo pienso primero"><h3>🤔 Lo pienso primero</h3><div class="espacio"></div></div>
+      <div class="col c3" data-col="3" tabindex="0" role="button" aria-label="Columna: No lo comparto y aviso a un adulto"><h3>🛑 No lo comparto y aviso a un adulto</h3><div class="espacio"></div></div>
+    </div>
+    <div id="detFb" role="status" aria-live="polite"></div>
+    <button type="button" class="btn chico" id="detReset" style="margin-top:8px">🔄 Empezar otra vez</button>
+  </div>
+
+  <div class="bloque">
+    <h3>Parte 2 · Mi creación</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Elige una opción, escribe y dibuja tu portada. Después escribe tu nombre y el tema en tu boceto.</div>
+    <div class="grid2" role="group" aria-label="Elige una opción">
+      <button type="button" class="btn" data-op="1" aria-pressed="true">Opción 1: Tema de la huella digital y portada de una presentación</button>
+      <button type="button" class="btn" data-op="2" aria-pressed="false">Opción 2: Lema sobre la permanencia de la información y portada de una campaña</button>
+    </div>
+    <p class="nota-exp" id="opAyuda" style="margin-top:10px">Elige el tema de tu presentación sobre la huella digital y escríbelo. El lema es opcional.</p>
+    <div class="campos" style="margin-top:12px">
+      <div class="campo"><label for="inTema">📝 Tema o título</label><input id="inTema" type="text" maxlength="50" autocomplete="off" placeholder="Ej.: Mi huella digital"></div>
+      <div class="campo"><label for="inLema">💡 <span id="lbLema">Lema (opcional)</span></label><input id="inLema" type="text" maxlength="70" autocomplete="off" placeholder="Escribe tu lema"></div>
+    </div>
+    <p style="margin:12px 0 2px"><strong>✨ Frases de inspiración</strong> <span class="tiny">(toca una para usarla como lema)</span></p>
+    <div class="frases" id="frases"></div>
+    <div class="dib-tools" role="group" aria-label="Herramientas de dibujo">
+      <div class="colores" id="colores"></div>
+      <button type="button" class="btn chico" data-g="4" aria-pressed="true">✏️ Fino</button>
+      <button type="button" class="btn chico" data-g="14" aria-pressed="false">🖌️ Grueso</button>
+      <button type="button" class="btn chico" id="btnGoma" aria-pressed="false">🧽 Goma</button>
+      <button type="button" class="btn chico" id="btnBorrarDib">🗑️ Borrar dibujo</button>
+      <button type="button" class="btn chico" id="btnLimpiar">🧹 Limpiar todo</button>
+    </div>
+    <div class="portada" id="portada">
+      <h3 class="pt" id="pvTitulo"></h3>
+      <canvas id="cvCamp" width="800" height="480" aria-label="Espacio para dibujar la portada"></canvas>
+      <p class="lema" id="pvLema"></p>
+    </div>
+    <p class="nota-exp" id="campEstado" role="status" aria-live="polite">Escribe tu tema para completar esta parte.</p>
+    <button type="button" class="btn nar" id="btnImprimir" style="margin-top:8px">🖨️ Imprimir mi portada</button>
+  </div>
+
+  <div class="mensaje-cierre" id="fin4" hidden>🌟 ¡Muy bien! Recuerda: las fotos de otras personas necesitan permiso y las contraseñas no se entregan a desconocidos.</div>
+  <div class="pie"><button type="button" class="btn" data-ir="menu">📋 Menú principal</button><button type="button" class="btn nar" data-ir="s5">Continuar: Wrap Up ▶</button></div>
+</section>
+
+<!-- ============ 5. WRAP UP ============ -->
+<section class="vista" id="v-s5" aria-labelledby="h-s5" hidden>
+  <div class="cab"><span class="etiqueta">Sección 5 · 14 minutos</span><h2 id="h-s5" tabindex="-1">🌟 Wrap Up – Reflexión</h2></div>
+
+  <div class="bloque">
+    <h3><span class="num-b">1</span> Recordamos</h3>
+    <p class="def">La huella digital es el rastro que dejamos cuando usamos internet. La información que compartimos puede <strong>permanecer</strong>, como la pintura que dejó marcas.</p>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">2</span> Pregunta del experimento</h3>
+    <div class="qcard"><h3 style="font-size:1.25rem">Cuando intentamos borrar la pintura, ¿qué pasó?</h3>
+      <div class="opts" id="optsW"></div><div id="fbW" role="status" aria-live="polite"></div></div>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">3</span> Dialogamos: ¿qué debemos proteger?</h3>
+    <div class="instr"><strong>📋 Instrucciones:</strong> Toca cada tarjeta y conversa con tu compañero: ¿por qué es importante protegerlo?</div>
+    <div class="grid3" role="group" aria-label="Cosas que debemos proteger">
+      <button type="button" class="preg" data-w="0" aria-pressed="false"><span class="e" aria-hidden="true">📷</span>Fotografías</button>
+      <button type="button" class="preg" data-w="1" aria-pressed="false"><span class="e" aria-hidden="true">🏷️</span>Datos personales</button>
+      <button type="button" class="preg" data-w="2" aria-pressed="false"><span class="e" aria-hidden="true">🔑</span>Contraseñas</button>
+    </div>
+    <div class="explica" id="dialExp" role="status" aria-live="polite" style="margin-top:12px">👆 Toca una tarjeta.</div>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">4</span> Reflexiono</h3>
+    <label for="refA" style="display:block;font-weight:900;color:var(--azul)">¿Qué aprendí hoy?</label>
+    <textarea id="refA" class="cuadro-txt" maxlength="300" placeholder="Escribe aquí…"></textarea>
+    <label for="refB" style="display:block;font-weight:900;color:var(--azul);margin-top:10px">¿Por qué debo pensar antes de compartir información?</label>
+    <textarea id="refB" class="cuadro-txt" maxlength="300" placeholder="Escribe aquí…"></textarea>
+    <p class="tiny">Si prefieres, también puedes dibujar tu respuesta en una hoja. No escribas datos personales.</p>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">5</span> No olvides</h3>
+    <label class="paso" id="pasoRecuerdo"><input type="checkbox" id="chkBoceto"><span class="ic" aria-hidden="true">📁</span><span>Escribí mi nombre y el tema en mi boceto y lo guardaré en la carpeta de la materia.</span></label>
+  </div>
+
+  <div class="bloque">
+    <h3><span class="num-b">6</span> ¡Próxima clase!</h3>
+    <div class="siguiente-clase">⚙️ En la próxima clase vamos a reconocer los íconos de configuración de las aplicaciones.</div>
+  </div>
+
+  <div class="mensaje-cierre" id="fin5" hidden>🎉 ¡Felicitaciones! Hoy aprendiste a proteger tu huella digital.</div>
+  <p class="nota-exp" id="est5" role="status" aria-live="polite">Para terminar: responde la pregunta del experimento, toca las 3 tarjetas y contesta las 2 preguntas.</p>
+  <div class="pie"><button type="button" class="btn" data-ir="menu">📋 Menú principal</button><span></span></div>
+</section>
+
+</main>
+<footer>Innova Schools Ecuador — Sede Quitumbe · Competencias Digitales · 4.º EGB. Este recurso no envía ni guarda datos: al cerrar la página, se borra lo escrito.</footer>
+
+<dialog id="dlg" aria-labelledby="dlgMsg">
+  <form method="dialog">
+    <div id="dlgMsg"></div>
+    <div class="botones">
+      <button class="btn" id="dlgNo" value="no">No</button>
+      <button class="btn nar" id="dlgSi" value="si" autofocus>Sí</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ================= 3. JAVASCRIPT ================= */
+(function(){
+'use strict';
+
+/* ---------- 3.1 Ayudas ---------- */
+var $  = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function barajar(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Cuadro de confirmación propio (sin ventanas del navegador)
+var dlg = $('#dlg');
+function preguntar(texto, si, no){
+  return new Promise(function(res){
+    $('#dlgMsg').textContent = texto;
+    $('#dlgSi').textContent = si || 'Sí';
+    $('#dlgNo').textContent = no || 'No';
+    dlg.returnValue = '';
+    dlg.onclose = function(){ res(dlg.returnValue === 'si'); };
+    if(dlg.showModal) dlg.showModal(); else res(true);
+  });
+}
+
+/* ---------- 3.2 Estado y progreso ---------- */
+// flags = lo que el estudiante ya hizo en cada sección
+var flags = { resp:false, info:false, expOk:false, C:{}, pasos:[false,false,false,false,false,false], det:false, camp:false, w2:false, W:{}, refA:false, refB:false };
+var hecho = { s1:false, s2:false, s3:false, s4:false, s5:false };
+var tocado = { s1:false, s2:false, s3:false, s4:false, s5:false };   // para mostrar «En proceso»
+
+function revisar(){
+  hecho.s1 = flags.resp && flags.info;
+  hecho.s2 = flags.expOk && Object.keys(flags.C).length === 3;
+  hecho.s3 = flags.pasos.every(Boolean);
+  hecho.s4 = flags.det && flags.camp;
+  hecho.s5 = flags.w2 && Object.keys(flags.W).length === 3 && flags.refA && flags.refB;
+  var n = Object.keys(hecho).filter(function(k){ return hecho[k]; }).length;
+  $('#progTxt').textContent = 'Mi progreso: ' + n + ' de 5 secciones';
+  $('#progFill').style.width = (n/5*100) + '%';
+  $('#progBar').setAttribute('aria-valuenow', n);
+  Object.keys(hecho).forEach(function(k){
+    var b = $('.nav-btn[data-k="'+k+'"]'); if(b) b.classList.toggle('hecho', hecho[k]);
+    var c = $('.act-card[data-card="'+k+'"]');
+    $('.est', c).textContent = hecho[k] ? '✔ Completada' : (tocado[k] ? '⏳ En proceso' : 'Pendiente');
+    c.classList.toggle('hecho', hecho[k]);
+    var f = $('#fin' + k.charAt(1)); if(f) f.hidden = !hecho[k];
+  });
+  $('#menuFin').hidden = (n < 5);
+  if(!hecho.s5){ var e = $('#est5'); if(e) e.hidden = false; } else { $('#est5').hidden = true; }
+  $('#pasosEst').textContent = 'Pasos completados: ' + flags.pasos.filter(Boolean).length + ' de 6.' + (hecho.s3 ? ' ¡Muy bien!' : '');
+}
+
+/* ---------- 3.3 Navegación ---------- */
+var VISTAS = ['inicio','menu','s1','s2','s3','s4','s5'];
+function ir(v){
+  VISTAS.forEach(function(x){ $('#v-'+x).hidden = (x !== v); });
+  $$('.nav-btn').forEach(function(b){ if(b.dataset.ir === v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  if(tocado.hasOwnProperty(v)){ tocado[v] = true; revisar(); }
+  window.scrollTo(0,0);
+  var h = $('#v-'+v+' h1, #v-'+v+' h2'); if(h) h.focus({preventScroll:true});
+}
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-ir]'); if(g) ir(g.dataset.ir);
+});
+
+/* ---------- 3.4 Sección 1: respiración e información compartida ---------- */
+var resp = { t:null };
+$('#btnRespira').addEventListener('click', function(){
+  var emo = $('#respEmoji'), txt = $('#respTxt'), btn = this;
+  if(resp.t){ clearTimeout(resp.t); resp.t = null; emo.textContent = '🌸'; emo.classList.remove('inhala'); txt.textContent = 'Toca el botón para empezar.'; btn.textContent = '🌬️ Respiremos juntos'; return; }
+  var paso = 0, total = 6; btn.textContent = '⏹ Detener';
+  (function siguiente(){
+    if(paso >= total){
+      resp.t = null; emo.textContent = '😊'; emo.classList.remove('inhala');
+      txt.textContent = '🌟 ¡Muy bien! Estamos tranquilos y listos.'; btn.textContent = '🌬️ Respirar otra vez';
+      flags.resp = true; revisar(); return;
+    }
+    var inhala = (paso % 2 === 0);
+    emo.textContent = inhala ? '🌸' : '🕯️'; emo.classList.toggle('inhala', inhala);
+    txt.textContent = (inhala ? 'Huele la flor… (inhala por la nariz) ' : 'Apaga la vela… (sopla suave) ') + '· vez ' + (Math.floor(paso/2)+1) + ' de 3';
+    paso++; resp.t = setTimeout(siguiente, reducir ? 1500 : 3800);
+  })();
+});
+
+var INFO = [
+  {t:'📷 Mi foto',            fb:'Las fotos son información que compartimos. Antes de subirlas, pensamos.'},
+  {t:'🏷️ Mi nombre',          fb:'Tu nombre es un dato personal. Se comparte con cuidado.'},
+  {t:'💬 Un comentario',      fb:'Lo que escribimos también deja una huella digital.'},
+  {t:'🎮 Mi juego favorito',  fb:'Lo que haces en una aplicación o juego también deja un rastro.'},
+  {t:'🏠 Mi dirección',       fb:'¡Cuidado! La dirección es un dato muy personal. No se comparte con desconocidos.'},
+  {t:'🔑 Mi contraseña',      fb:'¡Alto! La contraseña es un secreto. NUNCA se comparte con desconocidos.'}
+];
+INFO.forEach(function(it){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'ichip'; b.textContent = it.t; b.setAttribute('aria-pressed','false');
+  b.addEventListener('click', function(){
+    var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+    var sel = $$('#infoChips .ichip').filter(function(x){ return x.getAttribute('aria-pressed') === 'true'; }).length;
+    flags.info = sel > 0;
+    $('#infoFb').innerHTML = on ? '<div class="fb ' + (/Cuidado|Alto/.test(it.fb) ? 'info' : 'ok') + '"></div>' : '';
+    if(on) $('#infoFb .fb').textContent = (/Cuidado|Alto/.test(it.fb) ? '⚠️ ' + it.fb : '👏 ¡Muy bien! ' + it.fb + ' Todo esto puede formar tu huella digital.');
+    revisar();
+  });
+  $('#infoChips').appendChild(b);
+});
+
+/* ---------- 3.5 Sección 2: experimento de la huella de pintura ---------- */
+/* ---------- 3.4 Momento B: experimento de la huella de pintura ---------- */
+var ex = { cv:$('#expCv'), P:null, smudges:[], S:null, usadas:{}, ocupado:false };
+ex.ctx = ex.cv.getContext('2d');
+function nuevoEstado(){ return { alpha:1, blur:0, ghost:0, gray:0, halo:0 }; }
+
+// Dibuja la huella de pintura (una sola vez) en un lienzo aparte
+function crearHuella(){
+  var P = document.createElement('canvas'); P.width = 600; P.height = 400;
+  var c = P.getContext('2d'), semilla = 11;
+  function rnd(){ semilla = (semilla*16807) % 2147483647; return semilla/2147483647; }
+  c.lineCap = 'round'; c.strokeStyle = '#1F57C8'; c.fillStyle = '#1F57C8'; c.lineWidth = 7;
+  for(var r=14; r<=150; r+=14){
+    var a = rnd()*6.28, fin = a + 6.28;
+    while(a < fin){
+      var largo = 0.8 + rnd()*1.6;
+      c.beginPath(); c.ellipse(300,200,r*0.82,r*1.05,-0.1,a,Math.min(a+largo,fin)); c.stroke();
+      a += largo + 0.12 + rnd()*0.3;
+    }
+  }
+  for(var i=0;i<14;i++){ c.beginPath(); c.arc(300+(rnd()-.5)*300, 200+(rnd()-.5)*340, 2+rnd()*5, 0, 6.28); c.fill(); }
+  ex.smudges = [];
+  for(var j=0;j<45;j++) ex.smudges.push({x:300+(rnd()-.5)*220, y:200+(rnd()-.5)*280, dx:(rnd()-.5)*40, dy:(rnd()-.5)*40});
+  ex.P = P;
+}
+function pintarHoja(s){
+  var c = ex.ctx;
+  c.clearRect(0,0,600,400); c.fillStyle = '#FFFDF6'; c.fillRect(0,0,600,400);
+  if(s.halo > 0){ c.save(); c.filter = 'blur(16px)'; c.globalAlpha = 0.22*s.halo; c.drawImage(ex.P,0,0); c.restore(); }   // mancha de agua
+  if(s.ghost > 0){ c.save(); c.filter = 'blur(3px)'; c.globalAlpha = 0.28*s.ghost; c.drawImage(ex.P,10,6); c.restore(); } // pintura arrastrada
+  c.save(); c.filter = 'blur('+s.blur+'px)'; c.globalAlpha = s.alpha; c.drawImage(ex.P,0,0); c.restore();            // huella
+  if(s.gray > 0){                                                                                                   // marcas grises
+    c.save(); c.strokeStyle = 'rgba(90,90,90,'+(0.32*s.gray)+')'; c.lineWidth = 6; c.lineCap = 'round';
+    ex.smudges.forEach(function(m){ c.beginPath(); c.moveTo(m.x,m.y); c.lineTo(m.x+m.dx,m.y+m.dy); c.stroke(); });
+    c.restore();
+  }
+}
+var HERR = {
+  borrador:{ icono:'<span class="borr"></span>', txt:'Borrador: la pintura bajó, pero quedaron marcas grises.',
+             efecto:function(s){ s.alpha = Math.max(.3, s.alpha*.6); s.gray = Math.min(1, s.gray+.5); } },
+  seco:    { icono:'🧻', txt:'Paño seco: la pintura se corrió y quedó una mancha.',
+             efecto:function(s){ s.alpha = Math.max(.3, s.alpha*.8); s.ghost = Math.min(1, s.ghost+.6); s.blur = Math.min(6, s.blur+1.5); } },
+  humedo:  { icono:'💧', txt:'Paño húmedo: la pintura se aclaró, pero quedó una mancha de agua.',
+             efecto:function(s){ s.alpha = Math.max(.3, s.alpha*.55); s.blur = Math.min(8, s.blur+3); s.halo = Math.min(1, s.halo+.6); } }
+};
+function usarHerramienta(nombre){
+  if(ex.ocupado) return;
+  ex.ocupado = true;
+  var desde = Object.assign({}, ex.S), hasta = Object.assign({}, ex.S);
+  HERR[nombre].efecto(hasta);
+  $$('[data-herr]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.herr === nombre); b.disabled = true; });
+  var bar = $('#barrido'); bar.innerHTML = HERR[nombre].icono; bar.hidden = false;
+  var t0 = performance.now(), dur = reducir ? 1 : 1400;
+  function cuadro(t){
+    var k = Math.min(1, (t - t0)/dur), e = k<.5 ? 2*k*k : 1 - Math.pow(-2*k+2,2)/2, cur = {};
+    Object.keys(desde).forEach(function(p){ cur[p] = desde[p] + (hasta[p]-desde[p])*e; });
+    pintarHoja(cur);
+    var pos = 0.5 - 0.5*Math.cos(k*Math.PI*4);                 // va y viene dos veces
+    bar.style.left = (22 + 56*pos) + '%'; bar.style.top = (50 + 8*Math.sin(k*Math.PI*8)) + '%';
+    if(k < 1){ requestAnimationFrame(cuadro); return; }
+    ex.S = hasta; ex.usadas[nombre] = true; ex.ocupado = false; bar.hidden = true;
+    $$('[data-herr]').forEach(function(b){ b.disabled = false; b.classList.toggle('usada', !!ex.usadas[b.dataset.herr]); });
+    var n = Object.keys(ex.usadas).length;
+    $('#notaExp').textContent = HERR[nombre].txt + ' Herramientas probadas: ' + n + ' de 3.';
+    if(n === 3) $('#expPregunta').hidden = false;
+  }
+  requestAnimationFrame(cuadro);
+}
+function reiniciarExperimento(){
+  ex.S = nuevoEstado(); ex.usadas = {}; ex.ocupado = false;
+  pintarHoja(ex.S);
+  $$('[data-herr]').forEach(function(b){ b.disabled = false; b.classList.remove('usada'); b.setAttribute('aria-pressed','false'); });
+  $('#notaExp').textContent = 'Herramientas probadas: 0 de 3.';
+  $('#expPregunta').hidden = true; $('#expFb').innerHTML = ''; $('#barrido').hidden = true;
+}
+$$('[data-herr]').forEach(function(b){ b.addEventListener('click', function(){ usarHerramienta(b.dataset.herr); }); });
+$('#expReset').addEventListener('click', reiniciarExperimento);
+$$('[data-exp]').forEach(function(b){ b.addEventListener('click', function(){
+  var fb = $('#expFb');
+  if(b.dataset.exp === 'no'){
+    fb.innerHTML = '<div class="fb ok">✅ ¡Muy bien! Quedaron algunas marcas. Igual que la pintura, la información que compartimos en internet puede dejar rastros y no siempre desaparece por completo.</div>';
+    flags.expOk = true; revisar();
+  }else{
+    fb.innerHTML = '<div class="fb info">🤔 Mira otra vez la hoja con atención: ¿ves manchas azules y grises? Aunque intentamos borrar, quedaron rastros. ¡Inténtalo de nuevo!</div>';
+  }
+}); });
+
+
+
+/* Tres preguntas antes de compartir */
+/* ---------- 3.5 Momento C: tres preguntas antes de compartir ---------- */
+var EXPLICA = [
+  '👀 Pueden verlo tu curso, tus amigos o incluso personas que no conoces. Antes de publicar, pregúntate: ¿quién lo verá?',
+  '⏳ Sí. Otras personas pueden guardarlo o copiarlo. Aunque lo borres, puede quedar un rastro, como la pintura.',
+  '✅ Si sale otra persona o es de otra persona, pide permiso. Si no tienes permiso, no lo compartas.'
+];
+$$('#v-s2 .preg').forEach(function(b){ b.addEventListener('click', function(){
+  var i = +b.dataset.p;
+  $$('#v-s2 .preg').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+  b.classList.add('visto'); flags.C[i] = true;
+  $('#pregExp').textContent = EXPLICA[i];
+  revisar();
+}); });
+
+
+
+/* ---------- 3.6 Sección 3: pasos del trabajo en equipo ---------- */
+var PASOS = [
+  {ic:'🎨', t:'Cada integrante coloca su huella de pintura sobre una hoja y escribe su nombre.'},
+  {ic:'🧽', t:'Intentan borrar las huellas con un borrador, un paño seco y uno húmedo.'},
+  {ic:'👀', t:'Observan qué sucede y conversan sobre las marcas que permanecen.'},
+  {ic:'🔗', t:'Relacionan la experiencia con la información que compartimos en internet.'},
+  {ic:'✍️', t:'Escriben una conclusión grupal.'},
+  {ic:'🤝', t:'Comparten su conclusión con otro equipo.'}
+];
+PASOS.forEach(function(p,i){
+  var l = document.createElement('label'); l.className = 'paso';
+  l.innerHTML = '<input type="checkbox"><span class="n"></span><span class="ic" aria-hidden="true"></span><span class="tx"></span>';
+  $('.n', l).textContent = i+1; $('.ic', l).textContent = p.ic; $('.tx', l).textContent = p.t;
+  $('input', l).addEventListener('change', function(){ flags.pasos[i] = this.checked; l.classList.toggle('hecho', this.checked); revisar(); });
+  $('#pasos').appendChild(l);
+});
+
+/* ---------- 3.7 Sección 4: detective de la privacidad ---------- */
+/* ---------- 3.8 Actividad 2: Detective de la privacidad ---------- */
+var CARTAS = [
+  {id:1, col:1, ic:'📷🏫', txt:'Subir una fotografía de la clase a la plataforma escolar.', nota:'(Mi docente y mis compañeros ya dieron permiso.)',
+   ok:'✅ ¡Muy bien! Es la plataforma de tu escuela y hay permiso de tu docente y de tus compañeros. Recuerda: sin permiso, NO se suben fotos de otras personas, y siempre se siguen las normas de la plataforma.',
+   x:{2:'🤔 Qué bueno que piensas primero. Aquí ya hay permiso y es la plataforma de la escuela, por eso va en «Lo comparto con mi curso». Si NO hubiera permiso, no podrías subirla.',
+      3:'No hace falta tanta alarma: es la plataforma de tu escuela y ya hay permiso. Recuerda: sin permiso, no se suben fotos de otras personas.'}},
+  {id:2, col:2, ic:'🎮', txt:'Escribir mi nombre completo en un juego en línea.', nota:'',
+   ok:'✅ ¡Muy bien! Tu nombre completo es un dato personal. Piensa primero: usa un apodo y pregunta a un adulto antes de escribirlo.',
+   x:{1:'¡Cuidado! Un juego en línea no es tu curso. Tu nombre completo es un dato personal: mejor usa un apodo.',
+      3:'Eres muy prudente. Aquí lo mejor es pensar primero: usa un apodo y pregunta a un adulto antes de escribir tu nombre.'}},
+  {id:3, col:3, ic:'🔑', txt:'Compartir mi contraseña con una persona desconocida.', nota:'',
+   ok:'✅ ¡Excelente! Tu contraseña es un secreto. Nunca se comparte con desconocidos. Si alguien te la pide, avisa a un adulto.',
+   x:{1:'¡Alto! Una contraseña no se comparte con desconocidos. Va en «No lo comparto y aviso a un adulto».',
+      2:'¡Alto! No hay que pensarlo: la contraseña nunca se comparte con desconocidos. Avisa a un adulto.'}}
+];
+var NOM_COL = {1:'Lo comparto con mi curso', 2:'Lo pienso primero', 3:'No lo comparto y aviso a un adulto'};
+var det = { colocadas:{}, sel:null };
+
+function pintarDetective(){
+  var bandeja = $('#bandeja'); bandeja.innerHTML = '';
+  $$('.col .espacio').forEach(function(e){ e.innerHTML = ''; });
+  CARTAS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dcard'; b.dataset.id = c.id;
+    b.innerHTML = '<span class="ic" aria-hidden="true">' + c.ic + '</span><span><span class="tx"></span><small></small></span>';
+    $('.tx', b).textContent = c.txt; $('small', b).textContent = c.nota;
+    if(det.colocadas[c.id]){ b.classList.add('fija'); b.tabIndex = -1; b.setAttribute('aria-disabled','true'); $('.col[data-col="'+c.col+'"] .espacio').appendChild(b); }
+    else { if(det.sel == c.id) b.classList.add('sel'); bandeja.appendChild(b); }
+  });
+  var n = Object.keys(det.colocadas).length;
+  $('#detCont').textContent = 'Clasificadas: ' + n + ' de 3.';
+  if(!bandeja.children.length) bandeja.innerHTML = '<p style="margin:0;font-weight:800">🎉 ¡No quedan tarjetas!</p>';
+}
+function clasificar(id, col){
+  var c = CARTAS.filter(function(x){ return x.id == id; })[0], fb = $('#detFb');
+  det.sel = null;
+  if(col == c.col){
+    det.colocadas[id] = true;
+    fb.innerHTML = '<div class="fb ok"></div>'; $('.fb', fb).textContent = c.ok;
+  }else{
+    fb.innerHTML = '<div class="fb no"></div>'; $('.fb', fb).textContent = '❌ Columna «' + NOM_COL[col] + '». ' + c.x[col] + ' Inténtalo otra vez con esta tarjeta.';
+  }
+  pintarDetective();
+  if(Object.keys(det.colocadas).length === 3){
+    flags.det = true; revisar();
+    fb.insertAdjacentHTML('beforeend', '<div class="fb ok" style="margin-top:8px">🎉 ¡Muy bien, detective! Clasificaste las 3 situaciones. Recuerda: siempre pide permiso, usa apodos y nunca compartas tu contraseña.</div>');
+  }
+}
+// Arrastrar (mouse, dedo o lápiz) y tocar-y-elegir
+var arr = null, ignorarClic = false;
+document.addEventListener('pointerdown', function(e){
+  var d = e.target.closest('#bandeja .dcard'); if(!d) return;
+  arr = {id:d.dataset.id, sx:e.clientX, sy:e.clientY, mov:false, fan:null, el:d};
+});
+document.addEventListener('pointermove', function(e){
+  if(!arr) return;
+  if(!arr.mov && Math.hypot(e.clientX-arr.sx, e.clientY-arr.sy) > 8){
+    arr.mov = true; var f = arr.el.cloneNode(true); f.classList.add('fantasma'); f.classList.remove('sel'); f.style.width = arr.el.offsetWidth + 'px';
+    document.body.appendChild(f); arr.fan = f;
+  }
+  if(arr.mov){
+    arr.fan.style.left = e.clientX + 'px'; arr.fan.style.top = e.clientY + 'px';
+    var bajo = document.elementFromPoint(e.clientX, e.clientY), col = bajo && bajo.closest('.col');
+    $$('.col').forEach(function(c){ c.classList.toggle('sobre', c === col); });
+  }
+});
+function soltar(e, cancelar){
+  if(!arr) return; var a = arr; arr = null;
+  if(!a.mov) return;
+  a.fan.remove(); $$('.col').forEach(function(c){ c.classList.remove('sobre'); });
+  ignorarClic = true; setTimeout(function(){ ignorarClic = false; }, 0);
+  if(cancelar) return;
+  var bajo = document.elementFromPoint(e.clientX, e.clientY), col = bajo && bajo.closest('.col');
+  if(col) clasificar(a.id, col.dataset.col);
+}
+document.addEventListener('pointerup', function(e){ soltar(e,false); });
+document.addEventListener('pointercancel', function(e){ soltar(e,true); });
+$('#v-s4').addEventListener('click', function(e){
+  if(ignorarClic) return;
+  var d = e.target.closest('.dcard');
+  if(d){ if(d.classList.contains('fija')) return; det.sel = (det.sel == d.dataset.id) ? null : d.dataset.id; pintarDetective(); return; }
+  var col = e.target.closest('.col');
+  if(col && det.sel){ clasificar(det.sel, col.dataset.col); }
+  else if(col){ $('#detFb').innerHTML = '<div class="fb info">👆 Primero toca una tarjeta y luego toca la columna.</div>'; }
+});
+$('#v-s4').addEventListener('keydown', function(e){
+  var col = e.target.closest('.col');
+  if(col && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); if(det.sel) clasificar(det.sel, col.dataset.col); }
+});
+$('#detReset').addEventListener('click', function(){ reiniciarDetective(); });
+function reiniciarDetective(){ det.colocadas = {}; det.sel = null; $('#detFb').innerHTML = ''; flags.det = false; pintarDetective(); revisar(); }
+
+
+
+/* Mi creación: tema, lema y dibujo */
+/* ---------- 3.9 Campaña: título, lema y dibujo ---------- */
+var FRASES = ['¡Piensa antes de publicar!','Tu información merece protección.','Tu huella digital puede permanecer.','Cuida tus fotografías y tus datos personales.'];
+var PALETA = ['#222222','#003DA5','#D32F2F','#F47920','#FFD600','#5AB031','#8D5524','#F06292'];
+var camp = { op:1, color:PALETA[0], grosor:4, goma:false, antes:null };
+var cv = $('#cvCamp'), cx = cv.getContext('2d');
+
+function blanco(){ cx.fillStyle = '#fff'; cx.fillRect(0,0,cv.width,cv.height); }
+blanco();
+FRASES.forEach(function(f){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'frase'; b.textContent = f;
+  b.addEventListener('click', function(){ $('#inLema').value = f; actualizarPortada(); });
+  $('#frases').appendChild(b);
+});
+PALETA.forEach(function(c,i){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'color' + (c === '#FFD600' ? ' claro' : '');
+  b.style.setProperty('--c', c); b.dataset.c = c; b.setAttribute('aria-label','Color ' + (i+1)); b.setAttribute('aria-pressed', i === 0);
+  b.addEventListener('click', function(){
+    camp.color = c; camp.goma = false; $('#btnGoma').setAttribute('aria-pressed','false');
+    $$('#colores .color').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+  });
+  $('#colores').appendChild(b);
+});
+$$('[data-g]').forEach(function(b){ b.addEventListener('click', function(){
+  camp.grosor = +b.dataset.g; $$('[data-g]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+}); });
+$('#btnGoma').addEventListener('click', function(){ camp.goma = !camp.goma; this.setAttribute('aria-pressed', camp.goma); });
+
+$$('[data-op]').forEach(function(b){ b.addEventListener('click', function(){
+  camp.op = +b.dataset.op; $$('[data-op]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+  $('#lbLema').textContent = camp.op === 1 ? 'Lema (opcional)' : 'Lema';
+  $('#opAyuda').textContent = camp.op === 1
+    ? 'Elige el tema de tu presentación sobre la huella digital y escríbelo. El lema es opcional.'
+    : 'Escribe un lema sobre cómo la información permanece en internet. El tema o título es opcional.';
+  $('#inTema').placeholder = camp.op === 1 ? 'Ej.: Mi huella digital' : 'Ej.: Campaña huella digital';
+  actualizarPortada();
+}); });
+
+function actualizarPortada(){
+  var t = $('#inTema').value.trim(), l = $('#inLema').value.trim();
+  $('#pvTitulo').textContent = t || 'Aquí va tu título';
+  $('#pvLema').textContent = l;
+  var listo = (camp.op === 1) ? t.length >= 3 : l.length >= 3;
+  flags.camp = listo; revisar();
+  $('#campEstado').textContent = listo ? '🎉 ¡Muy bien! Tu portada está lista. Puedes seguir dibujando o imprimirla.'
+    : (camp.op === 1 ? 'Escribe tu tema para completar esta parte.' : 'Escribe tu lema para completar esta parte.');
+}
+$('#inTema').addEventListener('input', actualizarPortada);
+$('#inLema').addEventListener('input', actualizarPortada);
+
+// Dibujo con mouse, dedo o lápiz
+var dibujando = false, ultimo = null;
+function posicion(e){ var r = cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height}; }
+function estilo(){
+  var col = camp.goma ? '#ffffff' : camp.color, w = camp.goma ? camp.grosor*2.5 : camp.grosor;
+  cx.strokeStyle = col; cx.fillStyle = col; cx.lineWidth = w; cx.lineCap = 'round'; cx.lineJoin = 'round'; return w;
+}
+cv.addEventListener('pointerdown', function(e){
+  if(e.button > 0) return; e.preventDefault();
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+  camp.antes = cx.getImageData(0,0,cv.width,cv.height);
+  dibujando = true; ultimo = posicion(e);
+  var w = estilo(); cx.beginPath(); cx.arc(ultimo.x, ultimo.y, w/2, 0, Math.PI*2); cx.fill();
+});
+cv.addEventListener('pointermove', function(e){
+  if(!dibujando) return; var p = posicion(e); estilo();
+  cx.beginPath(); cx.moveTo(ultimo.x, ultimo.y); cx.lineTo(p.x, p.y); cx.stroke(); ultimo = p;
+});
+function finDibujo(){ dibujando = false; }
+cv.addEventListener('pointerup', finDibujo); cv.addEventListener('pointercancel', finDibujo);
+
+$('#btnBorrarDib').addEventListener('click', blanco);      // borra solo el dibujo
+function limpiarTodo(){                                    // limpia dibujo, título y lema
+  blanco(); $('#inTema').value = ''; $('#inLema').value = ''; actualizarPortada();
+}
+$('#btnLimpiar').addEventListener('click', function(){
+  preguntar('¿Quieres limpiar todo? Se borrarán tu dibujo, tu título y tu lema.').then(function(si){ if(si) limpiarTodo(); });
+});
+$('#btnImprimir').addEventListener('click', function(){
+  actualizarPortada(); document.body.classList.add('imp-camp'); window.print();
+});
+window.addEventListener('afterprint', function(){ document.body.classList.remove('imp-camp'); });
+
+
+
+/* ---------- 3.8 Sección 5: reflexión ---------- */
+var PREG_W = {
+  o:['Quedaron algunas marcas.','Desapareció por completo.','No pasó nada.'], ok:0,
+  e:'Quedaron marcas. Igual pasa en internet: la información compartida puede dejar rastros y no siempre desaparece por completo.'
+};
+var respW = null;
+function pintarW(){
+  var caja = $('#optsW'); caja.innerHTML = ''; caja.setAttribute('role','radiogroup');
+  PREG_W.o.forEach(function(t,i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.dataset.i = i;
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked', respW === i);
+    b.innerHTML = '<span class="ltr">' + 'ABC'.charAt(i) + '</span><span class="otx"></span><span class="mk"></span>';
+    $('.otx', b).textContent = t;
+    if(respW === i){ var ok = (i === PREG_W.ok); b.classList.add(ok ? 'ok' : 'no'); $('.mk', b).textContent = ok ? '✔' : '✘'; }
+    caja.appendChild(b);
+  });
+}
+$('#optsW').addEventListener('click', function(e){
+  var o = e.target.closest('.opt'); if(!o) return;
+  respW = +o.dataset.i; pintarW();
+  var ok = respW === PREG_W.ok, fb = $('#fbW');
+  fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'info') + '"></div>';
+  $('.fb', fb).textContent = ok ? '✅ ¡Muy bien! ' + PREG_W.e : '🤔 Piensa otra vez: ¿recuerdas las manchas de la hoja? ¡Inténtalo de nuevo!';
+  flags.w2 = ok; revisar();
+});
+pintarW();
+
+var DIAL = [
+  '📷 Pide permiso antes de compartir fotos de otras personas. Una foto puede quedarse en internet mucho tiempo.',
+  '🏷️ Tu nombre completo, tu dirección y tu teléfono se cuidan. No los compartas con desconocidos.',
+  '🔑 Tu contraseña es un secreto. No se la des a desconocidos y avisa a un adulto si alguien te la pide.'
+];
+$$('#v-s5 .preg').forEach(function(b){ b.addEventListener('click', function(){
+  var i = +b.dataset.w;
+  $$('#v-s5 .preg').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+  b.classList.add('visto'); flags.W[i] = true; $('#dialExp').textContent = DIAL[i];
+  revisar();
+}); });
+function revisarTextos(){
+  flags.refA = $('#refA').value.trim().length >= 3;
+  flags.refB = $('#refB').value.trim().length >= 3;
+  revisar();
+}
+$('#refA').addEventListener('input', revisarTextos); $('#refB').addEventListener('input', revisarTextos);
+
+/* ---------- 3.9 Volver a comenzar ---------- */
+$('#btnReiniciarTodo').addEventListener('click', function(){
+  preguntar('¿Quieres volver a comenzar todo? Se borrará lo que hiciste.').then(function(si){
+    if(!si) return;
+    if(resp.t){ clearTimeout(resp.t); resp.t = null; }
+    $('#respEmoji').textContent = '🌸'; $('#respEmoji').classList.remove('inhala'); $('#respTxt').textContent = 'Toca el botón para empezar.'; $('#btnRespira').textContent = '🌬️ Respiremos juntos';
+    $$('#infoChips .ichip').forEach(function(b){ b.setAttribute('aria-pressed','false'); }); $('#infoFb').innerHTML = ''; $('#miIdea').value = '';
+    reiniciarExperimento();
+    $$('#v-s2 .preg').forEach(function(b){ b.classList.remove('visto'); b.setAttribute('aria-pressed','false'); }); $('#pregExp').textContent = '👆 Toca una pregunta.';
+    $$('#pasos input').forEach(function(c){ c.checked = false; c.closest('.paso').classList.remove('hecho'); }); $('#conclGrupal').value = '';
+    reiniciarDetective(); limpiarTodo();
+    respW = null; pintarW(); $('#fbW').innerHTML = '';
+    $$('#v-s5 .preg').forEach(function(b){ b.classList.remove('visto'); b.setAttribute('aria-pressed','false'); }); $('#dialExp').textContent = '👆 Toca una tarjeta.';
+    $('#refA').value = ''; $('#refB').value = ''; $('#chkBoceto').checked = false;
+    flags = { resp:false, info:false, expOk:false, C:{}, pasos:[false,false,false,false,false,false], det:false, camp:false, w2:false, W:{}, refA:false, refB:false };
+    tocado = { s1:false, s2:false, s3:false, s4:false, s5:false };
+    revisar(); ir('inicio');
+  });
+});
+
+/* ---------- 3.10 Arranque ---------- */
+crearHuella(); ex.S = nuevoEstado(); pintarHoja(ex.S);
+pintarDetective(); actualizarPortada(); revisar();
+ir('inicio');
+})();
+</script>
+</body>
+</html>
